@@ -51,10 +51,6 @@ class ProductConcreteResolver implements ProductConcreteResolverInterface
      */
     protected $localeClient;
 
-    /**
-     * @param \Spryker\Client\QuickOrder\Dependency\Client\QuickOrderToProductStorageClientInterface $productStorageClient
-     * @param \Spryker\Client\QuickOrder\Dependency\Client\QuickOrderToLocaleClientInterface $localeClient
-     */
     public function __construct(QuickOrderToProductStorageClientInterface $productStorageClient, QuickOrderToLocaleClientInterface $localeClient)
     {
         $this->productStorageClient = $productStorageClient;
@@ -92,11 +88,6 @@ class ProductConcreteResolver implements ProductConcreteResolverInterface
         return $productConcreteTransfers;
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer|null
-     */
     protected function findProductConcreteBySku(string $sku): ?ProductConcreteTransfer
     {
         $productConcreteStorageData = $this->productStorageClient
@@ -114,11 +105,6 @@ class ProductConcreteResolver implements ProductConcreteResolverInterface
             ->addLocalizedAttributes($localizedAttributesTransfer);
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer|null
-     */
     public function findProductConcreteWithProductAbstractBySku(string $sku): ?ProductConcreteTransfer
     {
         $productConcreteStorageData = $this->productStorageClient

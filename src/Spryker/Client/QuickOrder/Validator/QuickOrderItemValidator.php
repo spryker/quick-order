@@ -25,11 +25,6 @@ class QuickOrderItemValidator implements QuickOrderItemValidatorInterface
         $this->itemValidatorPlugins = $itemValidatorPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemValidationTransfer $itemValidationTransfer
-     *
-     * @return \Generated\Shared\Transfer\ItemValidationTransfer
-     */
     public function validate(ItemValidationTransfer $itemValidationTransfer): ItemValidationTransfer
     {
         if (!$itemValidationTransfer->getSuggestedValues()) {

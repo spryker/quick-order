@@ -11,10 +11,5 @@ use Generated\Shared\Transfer\QuickOrderTransfer;
 
 interface QuickOrderTransferBuilderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\QuickOrderTransfer $quickOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuickOrderTransfer
-     */
     public function build(QuickOrderTransfer $quickOrderTransfer): QuickOrderTransfer;
 }

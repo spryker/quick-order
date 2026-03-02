@@ -21,17 +21,11 @@ use Spryker\Client\QuickOrder\Validator\QuickOrderItemValidatorInterface;
 
 class QuickOrderFactory extends AbstractFactory
 {
-    /**
-     * @return \Spryker\Client\QuickOrder\Expander\ProductConcreteExpanderInterface
-     */
     public function createProductConcreteExpander(): ProductConcreteExpanderInterface
     {
         return new ProductConcreteExpander($this->getProductConcreteExpanderPlugins());
     }
 
-    /**
-     * @return \Spryker\Client\QuickOrder\Product\ProductConcreteResolverInterface
-     */
     public function createProductConcreteResolver(): ProductConcreteResolverInterface
     {
         return new ProductConcreteResolver(
@@ -40,9 +34,6 @@ class QuickOrderFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\QuickOrder\Validator\QuickOrderItemValidatorInterface
-     */
     public function createQuickOrderItemValidator(): QuickOrderItemValidatorInterface
     {
         return new QuickOrderItemValidator(
@@ -50,9 +41,6 @@ class QuickOrderFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\QuickOrder\Builder\QuickOrderTransferBuilderInterface
-     */
     public function createQuickOrderTransferBuilder(): QuickOrderTransferBuilderInterface
     {
         return new QuickOrderTransferBuilder(
@@ -78,17 +66,11 @@ class QuickOrderFactory extends AbstractFactory
         return $this->getProvidedDependency(QuickOrderDependencyProvider::PLUGINS_QUICK_ORDER_BUILD_ITEM_VALIDATOR);
     }
 
-    /**
-     * @return \Spryker\Client\QuickOrder\Dependency\Client\QuickOrderToProductStorageClientInterface
-     */
     public function getProductStorageClient(): QuickOrderToProductStorageClientInterface
     {
         return $this->getProvidedDependency(QuickOrderDependencyProvider::CLIENT_PRODUCT_STORAGE);
     }
 
-    /**
-     * @return \Spryker\Client\QuickOrder\Dependency\Client\QuickOrderToLocaleClientInterface
-     */
     public function getLocaleClient(): QuickOrderToLocaleClientInterface
     {
         return $this->getProvidedDependency(QuickOrderDependencyProvider::CLIENT_LOCALE);

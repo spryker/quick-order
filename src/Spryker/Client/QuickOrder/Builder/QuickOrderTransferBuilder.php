@@ -45,11 +45,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
      */
     protected $productConcreteExpander;
 
-    /**
-     * @param \Spryker\Client\QuickOrder\Product\ProductConcreteResolverInterface $productConcreteResolver
-     * @param \Spryker\Client\QuickOrder\Validator\QuickOrderItemValidatorInterface $quickOrderItemValidator
-     * @param \Spryker\Client\QuickOrder\Expander\ProductConcreteExpanderInterface $productConcreteExpander
-     */
     public function __construct(
         ProductConcreteResolverInterface $productConcreteResolver,
         QuickOrderItemValidatorInterface $quickOrderItemValidator,
@@ -60,11 +55,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
         $this->productConcreteExpander = $productConcreteExpander;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuickOrderTransfer $quickOrderTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuickOrderTransfer
-     */
     public function build(QuickOrderTransfer $quickOrderTransfer): QuickOrderTransfer
     {
         $quickOrderItemTransfers = new ArrayObject();
@@ -88,11 +78,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
         return $quickOrderTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuickOrderItemTransfer $quickOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuickOrderItemTransfer
-     */
     protected function resolveProductConcrete(QuickOrderItemTransfer $quickOrderItemTransfer): QuickOrderItemTransfer
     {
         $productConcreteTransfer = $this->productConcreteResolver->findProductConcreteWithProductAbstractBySku($quickOrderItemTransfer->getSku());
@@ -109,11 +94,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
         return $quickOrderItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuickOrderItemTransfer $quickOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuickOrderItemTransfer
-     */
     protected function validateQuickOrderItem(QuickOrderItemTransfer $quickOrderItemTransfer): QuickOrderItemTransfer
     {
         $itemValidationTransfer = (new ItemValidationTransfer())->setItem(
@@ -134,11 +114,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
         return $quickOrderItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuickOrderItemTransfer $quickOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuickOrderItemTransfer
-     */
     protected function expandProductConcrete(QuickOrderItemTransfer $quickOrderItemTransfer): QuickOrderItemTransfer
     {
         $quickOrderItemTransfer->requireProductConcrete();
@@ -155,11 +130,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
         return $quickOrderItemTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuickOrderItemTransfer $quickOrderItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ItemTransfer
-     */
     protected function getItemTransfer(QuickOrderItemTransfer $quickOrderItemTransfer): ItemTransfer
     {
         $productConcreteTransfer = $quickOrderItemTransfer->getProductConcrete();
@@ -171,12 +141,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
             ->setQuantity($quickOrderItemTransfer->getQuantity());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\QuickOrderItemTransfer $quickOrderItemTransfer
-     * @param \Generated\Shared\Transfer\ItemValidationTransfer $itemValidationTransfer
-     *
-     * @return \Generated\Shared\Transfer\QuickOrderItemTransfer
-     */
     protected function updateQuickOrderItemTransfer(
         QuickOrderItemTransfer $quickOrderItemTransfer,
         ItemValidationTransfer $itemValidationTransfer

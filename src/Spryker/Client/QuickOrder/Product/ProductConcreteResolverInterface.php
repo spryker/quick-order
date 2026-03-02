@@ -19,10 +19,5 @@ interface ProductConcreteResolverInterface
      */
     public function getProductsByQuickOrder(QuickOrderTransfer $quickOrderTransfer): array;
 
-    /**
-     * @param string $sku
-     *
-     * @return \Generated\Shared\Transfer\ProductConcreteTransfer|null
-     */
     public function findProductConcreteWithProductAbstractBySku(string $sku): ?ProductConcreteTransfer;
 }
