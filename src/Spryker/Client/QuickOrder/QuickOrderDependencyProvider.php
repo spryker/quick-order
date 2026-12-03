@@ -73,6 +73,8 @@ class QuickOrderDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\QuickOrderExtension\Dependency\Plugin\ProductConcreteExpanderPluginInterface>
      */
     protected function getProductConcreteExpanderPlugins(): array
@@ -81,6 +83,8 @@ class QuickOrderDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\QuickOrderExtension\Dependency\Plugin\ItemValidatorPluginInterface>
      */
     protected function getQuickOrderBuildItemValidatorPlugins(): array
