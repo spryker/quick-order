@@ -68,14 +68,48 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
 
             $quickOrderItemTransfer = $this->resolveProductConcrete($quickOrderItemTransfer);
             $quickOrderItemTransfer = $this->validateQuickOrderItem($quickOrderItemTransfer);
-            $quickOrderItemTransfer = $this->expandProductConcrete($quickOrderItemTransfer);
 
             $quickOrderItemTransfers->append($quickOrderItemTransfer);
         }
 
-        $quickOrderTransfer->setItems($quickOrderItemTransfers);
+        $quickOrderTransfer->setItems($this->expandProductConcretes($quickOrderItemTransfers));
 
         return $quickOrderTransfer;
+    }
+
+    /**
+     * @param \ArrayObject<int, \Generated\Shared\Transfer\QuickOrderItemTransfer> $quickOrderItemTransfers
+     *
+     * @return \ArrayObject<int, \Generated\Shared\Transfer\QuickOrderItemTransfer>
+     */
+    protected function expandProductConcretes(ArrayObject $quickOrderItemTransfers): ArrayObject
+    {
+        $productConcreteTransfers = [];
+        $expandableQuickOrderItemTransfers = [];
+
+        foreach ($quickOrderItemTransfers as $quickOrderItemTransfer) {
+            $productConcreteTransfer = $quickOrderItemTransfer->getProductConcrete();
+
+            if ($productConcreteTransfer === null || !$productConcreteTransfer->getIdProductConcrete()) {
+                continue;
+            }
+
+            $productConcreteTransfers[] = $productConcreteTransfer;
+            $expandableQuickOrderItemTransfers[] = $quickOrderItemTransfer;
+        }
+
+        if ($productConcreteTransfers === []) {
+            return $quickOrderItemTransfers;
+        }
+
+        // One call for all rows, so an expander plugin can read the data of all products with one request.
+        $expandedProductConcreteTransfers = array_values($this->productConcreteExpander->expand($productConcreteTransfers));
+
+        foreach ($expandableQuickOrderItemTransfers as $index => $quickOrderItemTransfer) {
+            $quickOrderItemTransfer->setProductConcrete($expandedProductConcreteTransfers[$index] ?? $productConcreteTransfers[$index]);
+        }
+
+        return $quickOrderItemTransfers;
     }
 
     protected function resolveProductConcrete(QuickOrderItemTransfer $quickOrderItemTransfer): QuickOrderItemTransfer
@@ -110,22 +144,6 @@ class QuickOrderTransferBuilder implements QuickOrderTransferBuilderInterface
         }
 
         $quickOrderItemTransfer = $this->updateQuickOrderItemTransfer($quickOrderItemTransfer, $itemValidationTransfer);
-
-        return $quickOrderItemTransfer;
-    }
-
-    protected function expandProductConcrete(QuickOrderItemTransfer $quickOrderItemTransfer): QuickOrderItemTransfer
-    {
-        $quickOrderItemTransfer->requireProductConcrete();
-
-        if (!$quickOrderItemTransfer->getProductConcrete()->getIdProductConcrete()) {
-            return $quickOrderItemTransfer;
-        }
-
-        /** @var array<\Generated\Shared\Transfer\ProductConcreteTransfer> $productConcreteTransfers */
-        $productConcreteTransfers = [$quickOrderItemTransfer->getProductConcrete()];
-        $expandedProductConcretes = $this->productConcreteExpander->expand($productConcreteTransfers);
-        $quickOrderItemTransfer->setProductConcrete($expandedProductConcretes[0]);
 
         return $quickOrderItemTransfer;
     }
